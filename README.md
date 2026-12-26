@@ -16,6 +16,8 @@ Dry run: nothing was uploaded. Add --yes to do it.
 - **No duplicates.** It won't upload a title that is among the channel's last 50 videos, or comment twice on the same one.
 - **The AI label is required.** Every video must state whether it has realistic altered or synthetic content.
 
+> **Early version.** The tests run against a simulated YouTube. This note goes away after the first real uploads.
+
 ## Install
 
 ```bash
@@ -58,7 +60,7 @@ Times are in your computer's time zone. Set `SHORTQUEUE_TZ=America/Santiago` to 
 
 ## Privacy
 
-Your credentials stay in `~/.config/shortqueue`, readable only by you. To disconnect, remove the app in your [Google account](https://myaccount.google.com/connections) and delete that folder.
+Everything stays on your computer; see [PRIVACY.md](PRIVACY.md). To disconnect, remove the app in your [Google account](https://myaccount.google.com/connections) and delete that folder.
 
 ## Tests
 

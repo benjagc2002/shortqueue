@@ -14,7 +14,8 @@ class Google:
     def __call__(self, url, data=None, headers=None, method=None):
         self.log.append((method or ("POST" if data else "GET"), url))
         j = lambda x: (200, {}, json.dumps(x).encode())
-        if "oauth2" in url: return j({"access_token": "a", "refresh_token": "r"})
+        if "oauth2" in url:
+            self.form = urllib.parse.parse_qs(data.decode()); return j({"access_token": "a", "refresh_token": "r"})
         if "/upload/" in url:
             self.meta = json.loads(data); return 200, {"Location": "https://up"}, b""
         if url == "https://up":
@@ -114,6 +115,7 @@ class Rest(Base):
         g = Google()
         with mock.patch.object(sq, "request", g), contextlib.redirect_stdout(buf): sq.main(["auth", "me"])
         t.join()
+        self.assertNotEqual(g.form["code"], ["evil"])
         self.assertEqual(sq.read("channels.json")["me"]["id"], "UCx")
         self.assertEqual(stat.S_IMODE(os.stat(os.path.join(sq.home(), "channels.json")).st_mode), 0o600)
 

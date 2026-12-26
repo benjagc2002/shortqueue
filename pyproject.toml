@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shortqueue"
+version = "0.1.0"
+description = "Schedule, comment on and measure YouTube videos from the terminal. One file, no dependencies."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+
+[project.scripts]
+shortqueue = "shortqueue:main"
+
+[tool.setuptools]
+py-modules = ["shortqueue"]
